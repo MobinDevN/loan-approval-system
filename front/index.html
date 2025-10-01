@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه بررسی وام</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body dir="rtl" class="d-flex align-items-center justify-content-center min-vh-100"
+    style="background: linear-gradient(135deg, #667eea, #764ba2); font-family: pinar;">
+    <div class="card p-4 rounded-4">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold text-muted">سامانه بررسی وام بانکی</h3>
+            <p class="text-dark">لطفاً اطلاعات خود را وارد کنید 💰</p>
+        </div>
+
+        <form id="loanForm">
+            <div class="form-floating mb-3">
+                <select class="form-select" id="gender">
+                    <option selected disabled>یک گزینه را انتخاب کنید</option>
+                    <option value="1">آقا</option>
+                    <option value="0">خانم</option>
+                </select>
+                <label for="gender">جنسیت</label>
+                <div class="text-danger" id="error-gender"></div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <select class="form-select" id="marital">
+                    <option selected disabled>یک گزینه را انتخاب کنید</option>
+                    <option value="1">مجرد</option>
+                    <option value="0">متاهل</option>
+                </select>
+                <label for="marital">تاهل</label>
+                <div class="text-danger" id="error-marital"></div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="number" class="form-control" id="dependents" placeholder="تعداد وابستگان">
+                <label for="dependents">تعداد وابستگان</label>
+                <div class="text-danger" id="error-dependents"></div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <select class="form-select" id="education">
+                    <option selected disabled>یک گزینه را انتخاب کنید</option>
+                    <option value="0">تحصیل کرده</option>
+                    <option value="1">بی‌سواد</option>
+                </select>
+                <label for="education">تحصیلات</label>
+                <div class="text-danger" id="error-education"></div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <select class="form-select" id="employment">
+                    <option selected disabled>یک گزینه را انتخاب کنید</option>
+                    <option value="0">کارمند</option>
+                    <option value="1">رئیس</option>
+                </select>
+                <label for="employment">شغل</label>
+                <div class="text-danger" id="error-employment"></div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="number" class="form-control" id="applicantIncome" placeholder="درآمد متقاضی">
+                <label for="applicantIncome">درآمد متقاضی (هزار دلار)</label>
+                <div class="text-danger" id="error-applicantIncome"></div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="number" class="form-control" id="coapplicantIncome" placeholder="درآمد ضامن">
+                <label for="coapplicantIncome">درآمد ضامن (هزار دلار)</label>
+                <div class="text-danger" id="error-coapplicantIncome"></div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="number" class="form-control" id="loanAmount" placeholder="مبلغ وام">
+                <label for="loanAmount">مبلغ وام</label>
+                <div class="text-danger" id="error-loanAmount"></div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="number" class="form-control" id="loanTerm" placeholder="مدت پرداخت وام">
+                <label for="loanTerm">مدت پرداخت وام (ماه)</label>
+                <div class="text-danger" id="error-loanTerm"></div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <select class="form-select" id="creditHistory">
+                    <option selected disabled>یک گزینه را انتخاب کنید</option>
+                    <option value="0">منفی</option>
+                    <option value="1">مثبت</option>
+                </select>
+                <label for="creditHistory">سابقه پرداخت</label>
+                <div class="text-danger" id="error-creditHistory"></div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <select class="form-select" id="propertyArea">
+                    <option selected disabled>یک گزینه را انتخاب کنید</option>
+                    <option value="0">روستایی</option>
+                    <option value="1">شهری</option>
+                    <option value="2">نیمه‌شهری</option>
+                </select>
+                <label for="propertyArea">منطقه زندگی</label>
+                <div class="text-danger" id="error-propertyArea"></div>
+            </div>
+
+            <button type="button" class="btn btn-primary w-100 rounded-3" id="submitBtn">بررسی وام</button>
+        </form>
+
+        <div id="result" class="text-center mt-4" style="display:none;">
+            <div class="card shadow-sm border-0 p-3 rounded-3">
+                <h4 id="resultText" class="fw-bold"></h4>
+                <p id="resultDesc" class="text-muted"></p>
+                <button class="btn btn-outline-primary mt-3" id="back">بازگشت به فرم</button>
+            </div>
+        </div>
+
+        <p class="text-center mt-4 small text-warning">ساخته شده توسط مبین نایبی‌زاده 🩵</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script> 
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> 
+    <script src="js/script.js"></script>
+</body>
+
+</html>

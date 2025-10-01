@@ -1,0 +1,46 @@
+@font-face {
+    font-family: pinar;
+    src: url(../assets/Pinar-DS1-Medium.ttf);
+}
+
+body{
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    background: #bcbcff;
+    font-family: pinar;
+}
+
+.name{
+    text-align: center;
+    font-size: 12px;
+}
+
+.form-floating{
+    width: 32%;
+}
+
+#loanForm{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.card{
+    max-width: 800px; 
+    width:100%;
+    background: rgba(255, 255, 255, 0.207);
+    box-shadow: 0 1rem 2rem rgb(204, 204, 204);
+    border: 1px solid rgb(204, 204, 204);
+}
+
+@media (max-width: 662px) {
+    #loanForm{
+        display: block !important;
+    }
+
+    .form-floating{
+        width: 100%;
+    }
+}
